@@ -33,6 +33,14 @@ O deploy na EC2 exporta as variáveis do banco a partir dos secrets, dá permiss
 | `REMOTE_HOST`, `REMOTE_USER` | Endereço e usuário da EC2 |
 | `DBHOST`, `DBPORT`, `DBUSER`, `DBPASSWORD`, `DBNAME` | Conexão com o PostgreSQL |
 
+### Deploy desligado por padrão
+
+Os jobs que publicam imagem ou fazem deploy só rodam com a variável de repositório `DEPLOY_ENABLED` = `true` (Settings → Secrets and variables → Actions → Variables). Sem ela, o pipeline só compila e testa.
+
+Os secrets da tabela acima foram apagados do repositório (auditoria de 2026-12-04), porque a infraestrutura do curso não existe mais. Para rodar o deploy de novo, recrie cada secret com valores novos e depois ligue a `DEPLOY_ENABLED`.
+
+As actions estão fixadas por SHA de commit, e o `go.yml` declara `permissions: contents: read`. Ao atualizar uma action, troque o SHA (não volte para tag).
+
 ### Infraestrutura esperada
 
 - Uma instância EC2 com a porta `22` liberada para o runner e a porta `8000` liberada para os usuários.
